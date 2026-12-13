@@ -8,7 +8,7 @@
   "mapUrl": "https://maps.app.goo.gl/W2fVT695NKfJfcHWA?g_st=ic",
   "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd4jbtU4Vo5p9Uv76cWKVxGbhKnfei0_ZVBpHJqMTXqGPMxHA/viewform?usp=sharing&ouid=107610213679015562873",
   "attendanceBaseUrl": "https://courses.rahmah.org.sa/",
-  "attendanceApiUrl": "https://script.google.com/macros/s/AKfycbydcC9Mv0JFlf_WWwU3ZooBlKkrt8PQqmFWHruTMK7AWfT-MIGLMROWw3biIO1OtAljzw/exec",
+  "attendanceApiUrl": "https://script.google.com/macros/s/AKfycbydcC9Mv0JFlf_WWwU3ZooBIKkrt8PQqmFWHruTMK7AWfT-MIGLMROWw3biIO1OtAljzw/exec",
   "brand": {
     "primary": "#00A79D",
     "white": "#FFFFFF",
