@@ -290,6 +290,27 @@ a:focus-visible {
     height: 66px;
   }
 
+  .checkin-page .page-card {
+    padding: 20px 16px;
+  }
+
+  .checkin-page .page-card h1 {
+    font-size: clamp(20px, 5.8vw, 25px);
+  }
+
+  .checkin-page .attendee-summary {
+    padding: 14px;
+  }
+
+  .checkin-page #attendee-name {
+    font-size: clamp(16px, 4.7vw, 22px);
+    overflow-wrap: anywhere;
+  }
+
+  .checkin-page .button-date {
+    display: none;
+  }
+
   .header-link {
     font-size: 15px;
   }
@@ -300,5 +321,10 @@ a:focus-visible {
 
   .primary-button {
     font-size: 16px;
+  }
+
+  .checkin-page .primary-button {
+    padding-inline: 10px;
+    font-size: clamp(14px, 4vw, 16px);
   }
 }

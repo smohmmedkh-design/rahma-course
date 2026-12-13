@@ -15,11 +15,11 @@ const attendeeId = new URL(window.location.href).searchParams.get('id')?.trim() 
 const sessionOpenings = {
   theory: {
     time: Date.parse('2026-12-14T16:00:00+03:00'),
-    message: 'يفتح التحضير يوم الإثنين الساعة ٤:٠٠ مساءً بتوقيت السعودية.'
+    message: 'يفتح التحضير يوم الإثنين الساعة ٤:٠٠ مساءً.'
   },
   practical: {
     time: Date.parse('2026-12-15T16:00:00+03:00'),
-    message: 'يفتح التحضير يوم الثلاثاء الساعة ٤:٠٠ مساءً بتوقيت السعودية.'
+    message: 'يفتح التحضير يوم الثلاثاء الساعة ٤:٠٠ مساءً.'
   }
 };
 let attendee;
@@ -69,7 +69,7 @@ function renderAttendee(record) {
 
 async function handleCheckIn(button) {
   const session = button.dataset.session;
-  const originalText = button.textContent;
+  const originalNodes = [...button.childNodes];
   button.disabled = true;
   button.textContent = 'جارٍ تسجيل الحضور…';
   setError('');
@@ -88,7 +88,7 @@ async function handleCheckIn(button) {
     successMessage.hidden = false;
   } catch (error) {
     button.disabled = false;
-    button.textContent = originalText;
+    button.replaceChildren(...originalNodes);
     setError(error.message);
   }
 }

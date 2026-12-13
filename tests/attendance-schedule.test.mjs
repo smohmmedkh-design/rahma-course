@@ -60,6 +60,8 @@ test('both sessions remain locked before their opening times', async () => {
   assert.equal(page.practical.disabled, true);
   assert.match(page.nodes['theory-status'].textContent, /الإثنين/);
   assert.match(page.nodes['practical-status'].textContent, /الثلاثاء/);
+  assert.doesNotMatch(page.nodes['theory-status'].textContent, /بتوقيت السعودية/);
+  assert.doesNotMatch(page.nodes['practical-status'].textContent, /بتوقيت السعودية/);
   assert.equal(page.timers[0].delay, 1000);
   page.advance(1000);
   page.timers[0].callback();
