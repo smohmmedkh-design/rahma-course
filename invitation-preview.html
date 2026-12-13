@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#103c3a" />
+    <title>معاينة دعوات جمعية رحمة</title>
+  </head>
+  <body>
+    <main class="workspace">
+      <section class="editor" aria-label="إعداد معاينة الدعوة">
+        <div class="editor-heading">
+          <span class="eyebrow">جمعية رحمة لإكرام الموتى بالبكيرية</span>
+          <h1>استوديو الدعوات</h1>
+          <p>عدّل بيانات المعاينة، ثم استخدم سكربت التوليد لإنتاج بطاقات جميع المدعوين.</p>
+        </div>
+
+        <form id="preview-form">
+          <label>
+            اسم المدعو
+            <input name="name" autocomplete="off" placeholder="اتركه فارغًا للنسخة العامة" />
+          </label>
+          <label>
+            اللقب
+            <input name="honorific" autocomplete="off" placeholder="مثال: سعادة الأستاذ" />
+          </label>
+          <label>
+            عنوان الدورة
+            <input name="courseTitle" autocomplete="off" />
+          </label>
+          <div class="form-row">
+            <label>
+              الموعد
+              <input name="date" autocomplete="off" placeholder="يضاف لاحقًا" />
+            </label>
+            <label>
+              الوقت
+              <input name="time" autocomplete="off" placeholder="يضاف لاحقًا" />
+            </label>
+          </div>
+          <label>
+            المكان
+            <input name="venue" autocomplete="off" placeholder="يضاف لاحقًا" />
+          </label>
+          <label>
+            رابط الموقع على خرائط Google
+            <input name="mapUrl" type="url" autocomplete="url" placeholder="https://maps.app.goo.gl/..." />
+          </label>
+          <label>
+            رابط صفحة التحضير على GitHub Pages
+            <input name="attendanceBaseUrl" type="url" autocomplete="url" placeholder="https://owner.github.io/repo/" />
+          </label>
+          <button type="submit">تحديث المعاينة</button>
+        </form>
+
+        <p class="editor-note">
+          بيانات التاريخ والمكان وروابط QR غير متوفرة بعد؛ ستظهر كعناصر مؤقتة في المعاينة.
+          حدّث <code>config.json</code> قبل التوليد النهائي.
+        </p>
+      </section>
+
+      <section class="preview-panel" aria-label="معاينة بطاقة الدعوة">
+        <div class="preview-label">
+          <span>معاينة رأسية</span>
+          <span>1080 × 1520</span>
+        </div>
+        <div class="stage">
+          <article id="invite-card" class="invite-card">
+            <div class="ambient ambient-one"></div>
+            <div class="ambient ambient-two"></div>
+            <div class="ornament-motif motif-top" aria-hidden="true"></div>
+            <div class="ornament-motif motif-bottom" aria-hidden="true"></div>
+            <div class="edge-mark edge-top"></div>
+            <div class="edge-mark edge-bottom"></div>
+
+            <header class="card-header">
+              <img class="brand-logo" src="/assets/logo.png" alt="شعار جمعية رحمة" />
+              <span class="gold-rule"></span>
+              <p class="invitation-kicker">تتشرف جمعية رحمة لإكرام الموتى بالبكيرية بدعوة</p>
+            </header>
+
+            <section class="guest-block" aria-label="بيانات المدعو">
+              <span class="guest-caption" id="guest-caption">الأستاذ</span>
+              <span class="guest-name" id="guest-name"></span>
+              <span class="guest-underline"></span>
+            </section>
+
+            <p class="course-intro">لحضور</p>
+            <h2 class="course-title" id="course-title"></h2>
+
+            <section class="details-card" aria-label="تفاصيل اللقاء">
+              <div class="detail-cell" aria-label="الموعد">
+                <span class="detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                </span>
+                <div class="detail-copy">
+                  <strong id="event-date"></strong>
+                </div>
+              </div>
+              <div class="detail-cell" aria-label="الوقت">
+                <span class="detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5" /><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01" /></svg>
+                </span>
+                <div class="detail-copy">
+                  <strong id="event-time"></strong>
+                </div>
+              </div>
+              <div class="detail-cell detail-location" aria-label="المكان">
+                <span class="detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10.1c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.4" /></svg>
+                </span>
+                <div class="detail-copy">
+                  <strong id="event-venue"></strong>
+                  <span class="venue-note" id="venue-note"></span>
+                </div>
+              </div>
+            </section>
+
+            <footer class="qr-footer">
+              <div class="qr-card">
+                <a class="qr-direct-link" id="map-direct-link" target="_blank" rel="noopener noreferrer">فتح الموقع مباشرة</a>
+                <div id="map-qr" class="qr-code"></div>
+                <span class="qr-title">موقع إقامة الدورة</span>
+                <span class="qr-caption" id="map-caption"></span>
+              </div>
+              <div class="qr-card">
+                <a class="qr-direct-link" id="attendance-direct-link" target="_blank" rel="noopener noreferrer">فتح بطاقة التحضير</a>
+                <div id="attendance-qr" class="qr-code"></div>
+                <span class="qr-title">بطاقة التحضير</span>
+                <span class="qr-caption" id="attendance-caption">يُمسح عند الحضور</span>
+              </div>
+            </footer>
+
+            <div class="card-footer">نسأل الله لكم الأجر والقبول</div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

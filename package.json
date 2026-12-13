@@ -1,0 +1,25 @@
+{
+  "name": "rahmah-invitations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "extract-logo": "node scripts\\extract-logo.mjs",
+    "prepare-guests": "node scripts\\prepare-guests.mjs",
+    "export-attendance": "node scripts\\export-attendance.mjs",
+    "generate": "node scripts\\generate.mjs",
+    "preview:render": "node scripts\\generate.mjs --preview"
+  },
+  "dependencies": {
+    "@fontsource/tajawal": "^5.3.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "csv-parse": "^7.0.3",
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.4",
+    "pdfjs-dist": "^6.5.438",
+    "playwright-core": "^1.66.0",
+    "qr-code-styling": "^1.9.2",
+    "vite": "^8.4.2"
+  }
+}

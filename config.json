@@ -1,0 +1,19 @@
+{
+  "organization": "جمعية رحمة لإكرام الموتى بالبكيرية",
+  "courseTitle": "دورة تغسيل وتكفين الميت",
+  "date": "الإثنين 14 والثلاثاء 15 ديسمبر 2026",
+  "time": "من 4:00 إلى 5:00 مساءً",
+  "venue": "قاعة حصة بنت عبدالله السلمي رحمها الله التدريبية، مقر جمعية رحمة خلف جامع الزهراء",
+  "venueNote": "",
+  "mapUrl": "https://maps.app.goo.gl/W2fVT695NKfJfcHWA?g_st=ic",
+  "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd4jbtU4Vo5p9Uv76cWKVxGbhKnfei0_ZVBpHJqMTXqGPMxHA/viewform?usp=sharing&ouid=107610213679015562873",
+  "attendanceBaseUrl": "https://courses.rahma.org.sa/",
+  "attendanceApiUrl": "https://script.google.com/macros/s/AKfycbydcC9Mv0JFlf_WWwU3ZooBlKkrt8PQqmFWHruTMK7AWfT-MIGLMROWw3biIO1OtAljzw/exec",
+  "brand": {
+    "primary": "#00A79D",
+    "white": "#FFFFFF",
+    "deep": "#103C3A",
+    "accent": "#C5A675",
+    "ivory": "#F7F4EC"
+  }
+}

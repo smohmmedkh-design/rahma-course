@@ -1,0 +1,11 @@
+node_modules/
+dist/
+output_invitations/
+*.csv
+*.xlsx
+*.xls
+preview*.pdf
+preview*.png
+.env
+.env.*
+private-exclusions.json

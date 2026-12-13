@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <title>التسجيل بالدورة | جمعية رحمة</title>
+  </head>
+  <body>
+    <main class="attendance-page">
+      <header class="site-header">
+        <img class="site-logo" src="/assets/logo.png" alt="شعار جمعية رحمة" />
+        <a class="header-link" href="/">العودة لبطاقة التحضير</a>
+      </header>
+
+      <section class="page-card register-card" aria-labelledby="register-title">
+        <p class="eyebrow">التسجيل</p>
+        <h1 id="register-title">دورة تغسيل وتكفين الميت</h1>
+        <p class="page-intro">أدخل بياناتك كما ترغب بظهورها في سجل الدورة.</p>
+
+        <form id="register-form" class="register-form">
+          <label for="full-name">الاسم الرباعي</label>
+          <input id="full-name" name="name" autocomplete="name" required maxlength="120" />
+
+          <label for="phone-number">رقم الجوال</label>
+          <input id="phone-number" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" />
+
+          <button id="register-button" class="primary-button" type="submit">إتمام التسجيل</button>
+          <p id="register-error" class="notice notice-error" role="alert" hidden></p>
+        </form>
+
+        <section id="registration-success" class="registration-success" aria-live="polite" hidden>
+          <p class="success-message">تم التسجيل بنجاح ✅</p>
+          <p>احتفظ بهذا الرابط أو امسح الرمز لفتح بطاقة التحضير الخاصة بك:</p>
+          <a id="attendance-link" class="attendance-link" target="_blank" rel="noopener noreferrer"></a>
+          <div id="registration-qr" class="registration-qr" aria-label="رمز بطاقة التحضير"></div>
+        </section>
+      </section>
+
+      <footer class="page-footer">جمعية رحمة لإكرام الموتى بالبكيرية</footer>
+    </main>
+    <script type="module" src="/src/register.js"></script>
+  </body>
+</html>

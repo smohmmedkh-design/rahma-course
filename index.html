@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <title>بطاقة التحضير | جمعية رحمة</title>
+  </head>
+  <body>
+    <main class="attendance-page">
+      <header class="site-header">
+        <img class="site-logo" src="/assets/logo.png" alt="شعار جمعية رحمة" />
+        <a class="header-link" href="/register.html">التسجيل بالدورة</a>
+      </header>
+
+      <section class="page-card" aria-labelledby="course-title">
+        <p class="eyebrow">بطاقة التحضير</p>
+        <h1 id="course-title">دورة تغسيل وتكفين الميت</h1>
+        <p class="page-intro">أكّد حضورك لكل جانب عند وصولك.</p>
+
+        <p id="loading-message" class="notice" role="status">جارٍ تحميل بيانات المتدرب…</p>
+        <p id="error-message" class="notice notice-error" role="alert" hidden></p>
+
+        <section id="attendee-panel" hidden>
+          <div class="attendee-summary">
+            <span class="summary-label">بطاقة التحضير الخاصة بـ</span>
+            <strong id="attendee-name"></strong>
+          </div>
+
+          <div class="checkin-list">
+            <article class="checkin-card">
+              <div>
+                <h2>الجانب النظري</h2>
+                <p>الإثنين 14 ديسمبر 2026</p>
+              </div>
+              <button id="theory-button" class="primary-button" type="button" data-session="theory" disabled>
+                تأكيد حضور الجانب النظري — الإثنين 14 ديسمبر 2026
+              </button>
+              <p id="theory-status" class="session-status" aria-live="polite"></p>
+            </article>
+
+            <article class="checkin-card">
+              <div>
+                <h2>الجانب التطبيقي</h2>
+                <p>الثلاثاء 15 ديسمبر 2026</p>
+              </div>
+              <button id="practical-button" class="primary-button" type="button" data-session="practical" disabled>
+                تأكيد حضور الجانب التطبيقي — الثلاثاء 15 ديسمبر 2026
+              </button>
+              <p id="practical-status" class="session-status" aria-live="polite"></p>
+            </article>
+          </div>
+          <p id="success-message" class="success-message" role="status" aria-live="polite" hidden></p>
+        </section>
+      </section>
+
+      <footer class="page-footer">جمعية رحمة لإكرام الموتى بالبكيرية</footer>
+    </main>
+    <script type="module" src="/src/attendance.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "extractedFrom": "الشعار بجودة عالية.pdf",
+  "colors": {
+    "primary": {
+      "hex": "#00A79D",
+      "source": "PDF vector RGB 0 0.655 0.616"
+    },
+    "white": {
+      "hex": "#FFFFFF",
+      "source": "PDF vector RGB 1 1 1"
+    }
+  },
+  "designAccents": {
+    "deep": "#103C3A",
+    "copper": "#C5A675",
+    "ivory": "#F7F4EC"
+  },
+  "logo": {
+    "file": "logo.png",
+    "format": "PNG",
+    "transparent": true,
+    "width": 4175,
+    "height": 2155
+  }
+}
