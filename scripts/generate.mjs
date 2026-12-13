@@ -161,13 +161,15 @@ try {
     await page.evaluate(async (invitation) => {
       await window.renderInvitation(invitation);
     }, data);
-    await page.locator('#map-qr svg').waitFor({ state: 'attached' });
-    const mapQrMarkupSize = await page.locator('#map-qr svg').evaluate((svg) => svg.outerHTML.length);
-    if (mapQrMarkupSize < 1000) {
-      throw new Error(`تعذر إنشاء رمز موقع صالح للمدعو "${guest.name}".`);
-    }
+    await page.waitForFunction(() => {
+      const svg = document.querySelector('#map-qr svg');
+      return svg && svg.outerHTML.length >= 1000;
+    });
     if (config.attendanceBaseUrl) {
-      await page.locator('#attendance-qr svg').waitFor({ state: 'attached' });
+      await page.waitForFunction(() => {
+        const svg = document.querySelector('#attendance-qr svg');
+        return svg && svg.outerHTML.length >= 1000;
+      });
       const attendanceUrl = new URL(config.attendanceBaseUrl);
       attendanceUrl.searchParams.set('id', id);
       const renderedAttendanceUrl = await page
