@@ -56,10 +56,14 @@ function attendeeFrom(payload, requestedId) {
   const practicalTime = valueFor(record, ['practicalTime', 'practical_time', 'وقت التطبيقي']);
   const name = String(valueFor(record, ['name', 'fullName', 'full_name', 'الاسم الكامل'])).trim();
   if (!name) throw new Error('لم يُعثر على اسم المتدرب في استجابة الخدمة.');
+  if (!Number.isFinite(record.serverTime)) {
+    throw new Error('تعذر التحقق من وقت خدمة الحضور. يرجى المحاولة لاحقًا.');
+  }
 
   return {
     id: String(valueFor(record, ['id', 'ID', 'المعرف (ID)']) || requestedId),
     name,
+    serverTime: record.serverTime,
     theoryAttended: isAttended(
       valueFor(record, ['theory', 'theoryAttended', 'theoryAttendance', 'الجانب النظري (الإثنين)']),
       theoryTime

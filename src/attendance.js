@@ -12,7 +12,19 @@ const successMessage = document.querySelector('#success-message');
 const attendeeName = document.querySelector('#attendee-name');
 const buttons = [...document.querySelectorAll('[data-session]')];
 const attendeeId = new URL(window.location.href).searchParams.get('id')?.trim() ?? '';
+const sessionOpenings = {
+  theory: {
+    time: Date.parse('2026-12-14T16:00:00+03:00'),
+    message: 'يفتح التحضير يوم الإثنين الساعة ٤:٠٠ مساءً بتوقيت السعودية.'
+  },
+  practical: {
+    time: Date.parse('2026-12-15T16:00:00+03:00'),
+    message: 'يفتح التحضير يوم الثلاثاء الساعة ٤:٠٠ مساءً بتوقيت السعودية.'
+  }
+};
 let attendee;
+let serverTimeAtLoad;
+let pageClockAtLoad;
 
 function setError(message) {
   errorMessage.textContent = message;
@@ -26,15 +38,29 @@ function setSessionStatus(session) {
   const statusElement = document.querySelector(`#${session}-status`);
   const button = document.querySelector(`[data-session="${session}"]`);
   statusElement.classList.toggle('is-attended', attended);
-  statusElement.textContent = attended
-    ? 'تم تسجيل حضورك ✅'
-    : 'لم يُسجل الحضور بعد';
-  button.disabled = attended;
-  if (attended) button.textContent = 'تم تأكيد الحضور ✅';
+  if (attended) {
+    statusElement.textContent = 'تم تسجيل حضورك ✅';
+    button.disabled = true;
+    button.textContent = 'تم تأكيد الحضور ✅';
+    return;
+  }
+
+  const opening = sessionOpenings[session];
+  const remaining = opening.time - (serverTimeAtLoad + performance.now() - pageClockAtLoad);
+  if (remaining > 0) {
+    statusElement.textContent = opening.message;
+    button.disabled = true;
+    setTimeout(() => setSessionStatus(session), Math.min(remaining, 2147483647));
+  } else {
+    statusElement.textContent = 'لم يُسجل الحضور بعد';
+    button.disabled = false;
+  }
 }
 
 function renderAttendee(record) {
   attendee = record;
+  serverTimeAtLoad = record.serverTime;
+  pageClockAtLoad = performance.now();
   attendeeName.textContent = record.name;
   attendeePanel.hidden = false;
   setSessionStatus('theory');
