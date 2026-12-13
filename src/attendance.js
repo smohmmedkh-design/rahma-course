@@ -19,7 +19,7 @@ function setError(message) {
   errorMessage.hidden = !message;
 }
 
-function setSessionStatus(session, time) {
+function setSessionStatus(session) {
   const attended = session === 'theory'
     ? attendee.theoryAttended
     : attendee.practicalAttended;
@@ -27,7 +27,7 @@ function setSessionStatus(session, time) {
   const button = document.querySelector(`[data-session="${session}"]`);
   statusElement.classList.toggle('is-attended', attended);
   statusElement.textContent = attended
-    ? `تم تسجيل الحضور${time ? ` — ${time}` : ''} ✅`
+    ? 'تم تسجيل حضورك ✅'
     : 'لم يُسجل الحضور بعد';
   button.disabled = attended;
   if (attended) button.textContent = 'تم تأكيد الحضور ✅';
@@ -37,14 +37,13 @@ function renderAttendee(record) {
   attendee = record;
   attendeeName.textContent = record.name;
   attendeePanel.hidden = false;
-  setSessionStatus('theory', record.theoryTime);
-  setSessionStatus('practical', record.practicalTime);
+  setSessionStatus('theory');
+  setSessionStatus('practical');
 }
 
 async function handleCheckIn(button) {
   const session = button.dataset.session;
   const originalText = button.textContent;
-  const sessionName = session === 'theory' ? 'النظري' : 'التطبيقي';
   button.disabled = true;
   button.textContent = 'جارٍ تسجيل الحضور…';
   setError('');
@@ -56,11 +55,10 @@ async function handleCheckIn(button) {
     else attendee.practicalAttended = true;
     const status = document.querySelector(`#${session}-status`);
     status.classList.add('is-attended');
-    status.textContent = 'تم تسجيل الحضور بنجاح ✅';
+    status.textContent = 'تم تسجيل حضورك ✅';
     button.textContent = 'تم تأكيد الحضور ✅';
     button.disabled = true;
-    successMessage.textContent =
-      `تم تسجيل حضور ${attendee.name} في الجانب ${sessionName} بنجاح ✅`;
+    successMessage.textContent = 'تم تسجيل حضورك ✅';
     successMessage.hidden = false;
   } catch (error) {
     button.disabled = false;

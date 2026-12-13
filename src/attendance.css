@@ -57,6 +57,10 @@ input {
   margin-bottom: 24px;
 }
 
+.attendance-header {
+  justify-content: center;
+}
+
 .site-logo {
   display: block;
   width: 170px;
