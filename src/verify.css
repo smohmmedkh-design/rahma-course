@@ -188,7 +188,6 @@ body {
   background: linear-gradient(110deg, rgba(0, 167, 157, 0.09), rgba(0, 167, 157, 0.025));
 }
 
-.verify-name span,
 .verify-course div span {
   color: #65796f;
   font-size: 15px;

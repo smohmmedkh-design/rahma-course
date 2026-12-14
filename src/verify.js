@@ -40,6 +40,7 @@ async function updateVerification() {
   details.hidden = true;
   document.querySelector('#attendee-name').textContent = '';
   page.classList.remove('is-verified');
+  intro.hidden = false;
   title.textContent = 'يا هلا بك في رحاب رحمة';
   intro.textContent = 'نفتح لك باب الاطمئنان؛ لحظات ونتأكد من أصالة شهادتك.';
   status.classList.remove('success-message', 'notice-error');
@@ -51,7 +52,7 @@ async function updateVerification() {
     details.hidden = false;
     page.classList.add('is-verified');
     title.textContent = 'يا مرحبًا بك';
-    intro.textContent = 'شهادتك موثّقة، ونفخر بأنك جزء من هذا الأثر الطيب.';
+    intro.hidden = true;
     status.textContent = 'الشهادة موثّقة ✅';
     status.classList.add('success-message');
   } catch {

@@ -68,6 +68,7 @@ test('valid signatures display their signed name', async () => {
   assert.equal(nodes['attendee-name'].textContent, name);
   assert.equal(nodes['certificate-details'].hidden, false);
   assert.equal(nodes['verify-title'].textContent, 'يا مرحبًا بك');
+  assert.equal(nodes['verify-intro'].hidden, true);
   assert.equal(nodes['verification-page'].classList.contains('is-verified'), true);
 });
 
@@ -82,6 +83,7 @@ test('changed or malformed links clear details and are rejected', async () => {
     await waitFor(() => page.nodes['verification-status'].classList.contains('notice-error'));
     assert.equal(page.nodes['certificate-details'].hidden, true);
     assert.equal(page.nodes['verification-page'].classList.contains('is-verified'), false);
+    assert.equal(page.nodes['verify-intro'].hidden, false);
   }
 });
 
