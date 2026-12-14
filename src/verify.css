@@ -239,6 +239,46 @@ body {
   font-size: 16px;
 }
 
+.certificate-download {
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: #087c74;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.certificate-download:hover {
+  background: #06665f;
+}
+
+.certificate-download:focus-visible {
+  outline: 3px solid #c5a675;
+  outline-offset: 3px;
+}
+
+.certificate-download:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.download-note,
+.download-error {
+  margin: -5px 2px 0;
+  font-size: 14px;
+}
+
+.download-note {
+  color: #65796f;
+}
+
+.download-error {
+  color: #973b31;
+}
+
 .verify-art {
   position: relative;
   display: grid;

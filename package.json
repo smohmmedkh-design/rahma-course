@@ -17,9 +17,13 @@
     "csv-parse": "^7.0.3",
     "fast-xml-parser": "^5.12.1",
     "fflate": "^0.8.4",
+    "jspdf": "^4.2.1",
     "pdfjs-dist": "^6.5.438",
     "playwright-core": "^1.66.0",
     "qr-code-styling": "^1.9.2",
     "vite": "^8.4.2"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0"
   }
 }

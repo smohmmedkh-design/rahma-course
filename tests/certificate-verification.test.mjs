@@ -18,12 +18,13 @@ const validHash = `#v1.${encoded}.${signature}`;
 function setup(hash) {
   const nodes = Object.fromEntries([
     'verification-status', 'certificate-details', 'attendee-name',
-    'verification-page', 'verify-title', 'verify-intro'
+    'verification-page', 'verify-title', 'verify-intro', 'certificate-download', 'download-error'
   ]
     .map((id) => {
       const classes = new Set();
       return [id, {
-        textContent: '', hidden: false,
+        textContent: '', hidden: false, disabled: false,
+        addEventListener() {},
         classList: {
           add: (...names) => names.forEach((value) => classes.add(value)),
           remove: (...names) => names.forEach((value) => classes.delete(value)),
@@ -67,6 +68,8 @@ test('valid signatures display their signed name', async () => {
   await waitFor(() => nodes['verification-status'].classList.contains('success-message'));
   assert.equal(nodes['attendee-name'].textContent, name);
   assert.equal(nodes['certificate-details'].hidden, false);
+  assert.equal(nodes['certificate-download'].disabled, false);
+  assert.equal(nodes['download-error'].hidden, true);
   assert.equal(nodes['verify-title'].textContent, 'يا مرحبًا بك');
   assert.equal(nodes['verify-intro'].hidden, true);
   assert.equal(nodes['verification-page'].classList.contains('is-verified'), true);
@@ -75,11 +78,15 @@ test('valid signatures display their signed name', async () => {
 test('changed or malformed links clear details and are rejected', async () => {
   const page = setup(validHash);
   await waitFor(() => page.nodes['verification-status'].classList.contains('success-message'));
+  page.nodes['certificate-download'].disabled = true;
+  page.nodes['download-error'].hidden = false;
   const alteredName = Buffer.from('اسم آخر').toString('base64url');
   for (const hash of [`#v1.${alteredName}.${signature}`, '#invalid']) {
     page.navigate(hash);
     assert.equal(page.nodes['certificate-details'].hidden, true);
     assert.equal(page.nodes['attendee-name'].textContent, '');
+    assert.equal(page.nodes['certificate-download'].disabled, false);
+    assert.equal(page.nodes['download-error'].hidden, true);
     await waitFor(() => page.nodes['verification-status'].classList.contains('notice-error'));
     assert.equal(page.nodes['certificate-details'].hidden, true);
     assert.equal(page.nodes['verification-page'].classList.contains('is-verified'), false);

@@ -8,7 +8,10 @@ const status = document.querySelector('#verification-status');
 const page = document.querySelector('#verification-page');
 const title = document.querySelector('#verify-title');
 const intro = document.querySelector('#verify-intro');
+const downloadButton = document.querySelector('#certificate-download');
+const downloadError = document.querySelector('#download-error');
 let verificationAttempt = 0;
+let verifiedCertificate = null;
 
 function decodeBase64Url(value) {
   if (!/^[A-Za-z0-9_-]+$/.test(value)) throw new Error('Invalid encoding');
@@ -37,7 +40,12 @@ async function verifyCertificate(hash) {
 async function updateVerification() {
   const attempt = ++verificationAttempt;
   const details = document.querySelector('#certificate-details');
+  verifiedCertificate = null;
   details.hidden = true;
+  downloadButton.disabled = false;
+  downloadButton.textContent = 'تحميل الشهادة PDF';
+  downloadError.hidden = true;
+  downloadError.textContent = '';
   document.querySelector('#attendee-name').textContent = '';
   page.classList.remove('is-verified');
   intro.hidden = false;
@@ -48,6 +56,7 @@ async function updateVerification() {
   try {
     const name = await verifyCertificate(window.location.hash);
     if (attempt !== verificationAttempt) return;
+    verifiedCertificate = { name, hash: window.location.hash, attempt };
     document.querySelector('#attendee-name').textContent = name;
     details.hidden = false;
     page.classList.add('is-verified');
@@ -61,6 +70,31 @@ async function updateVerification() {
     status.classList.add('notice-error');
   }
 }
+
+downloadButton.addEventListener('click', async () => {
+  const certificate = verifiedCertificate;
+  if (!certificate || downloadButton.disabled) return;
+  downloadButton.disabled = true;
+  downloadButton.textContent = 'جارٍ تجهيز الشهادة…';
+  downloadError.hidden = true;
+  try {
+    const { createCertificatePdf } = await import('./certificate-download.js');
+    const url = `${window.location.origin}${window.location.pathname}${certificate.hash}`;
+    const pdf = await createCertificatePdf(certificate.name, url);
+    if (certificate.attempt !== verificationAttempt || window.location.hash !== certificate.hash) return;
+    pdf.save('certificate.pdf');
+  } catch (error) {
+    if (certificate.attempt !== verificationAttempt) return;
+    console.error('Certificate download failed:', error);
+    downloadError.textContent = 'تعذر تجهيز الشهادة. تحقق من اتصالك وحاول مرة أخرى.';
+    downloadError.hidden = false;
+  } finally {
+    if (certificate.attempt === verificationAttempt) {
+      downloadButton.disabled = false;
+      downloadButton.textContent = 'تحميل الشهادة PDF';
+    }
+  }
+});
 
 window.addEventListener('hashchange', updateVerification);
 updateVerification();
