@@ -1,10 +1,13 @@
 import '@fontsource/tajawal/400.css';
 import '@fontsource/tajawal/700.css';
 import '@fontsource/tajawal/800.css';
-import './attendance.css';
+import './verify.css';
 import publicKey from './certificate-key.json';
 
 const status = document.querySelector('#verification-status');
+const page = document.querySelector('#verification-page');
+const title = document.querySelector('#verify-title');
+const intro = document.querySelector('#verify-intro');
 let verificationAttempt = 0;
 
 function decodeBase64Url(value) {
@@ -36,6 +39,9 @@ async function updateVerification() {
   const details = document.querySelector('#certificate-details');
   details.hidden = true;
   document.querySelector('#attendee-name').textContent = '';
+  page.classList.remove('is-verified');
+  title.textContent = 'يا هلا بك في رحاب رحمة';
+  intro.textContent = 'نفتح لك باب الاطمئنان؛ لحظات ونتأكد من أصالة شهادتك.';
   status.classList.remove('success-message', 'notice-error');
   status.textContent = 'جارٍ التحقق من الشهادة…';
   try {
@@ -43,6 +49,9 @@ async function updateVerification() {
     if (attempt !== verificationAttempt) return;
     document.querySelector('#attendee-name').textContent = name;
     details.hidden = false;
+    page.classList.add('is-verified');
+    title.textContent = 'يا مرحبًا بك';
+    intro.textContent = 'شهادتك موثّقة، ونفخر بأنك جزء من هذا الأثر الطيب.';
     status.textContent = 'الشهادة موثّقة ✅';
     status.classList.add('success-message');
   } catch {

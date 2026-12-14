@@ -3,29 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f4ec" />
+    <meta name="theme-color" content="#073b39" />
     <meta name="referrer" content="no-referrer" />
     <title>التحقق من الشهادة | جمعية رحمة</title>
   </head>
   <body>
-    <main class="attendance-page checkin-page">
-      <header class="site-header attendance-header">
-        <img class="site-logo" src="/assets/logo.png" alt="شعار جمعية رحمة" />
+    <main class="verify-page" id="verification-page">
+      <header class="verify-brand">
+        <img src="/assets/logo.png" alt="جمعية رحمة لإكرام الموتى بالبكيرية" />
+        <span>بوابة التحقق الرقمية</span>
       </header>
-      <section class="page-card" aria-labelledby="verify-title">
-        <p class="eyebrow">جمعية رحمة لإكرام الموتى بالبكيرية</p>
-        <h1 id="verify-title">التحقق من الشهادة</h1>
-        <p id="verification-status" class="notice" role="status">جارٍ التحقق من الشهادة…</p>
-        <div id="certificate-details" hidden>
-          <div class="attendee-summary">
-            <span class="summary-label">اسم صاحب الشهادة</span>
-            <strong id="attendee-name"></strong>
+      <section class="verify-card" aria-labelledby="verify-title">
+        <div class="verify-copy">
+          <p class="verify-eyebrow"><span aria-hidden="true"></span> أثرٌ طيب يستحق أن يُحتفى به</p>
+          <h1 id="verify-title">يا هلا بك في رحاب رحمة</h1>
+          <p id="verify-intro" class="verify-intro">نفتح لك باب الاطمئنان؛ لحظات ونتأكد من أصالة شهادتك.</p>
+          <p id="verification-status" class="verify-status" role="status" aria-live="polite">
+            جارٍ التحقق من الشهادة…
+          </p>
+          <div id="certificate-details" class="verify-details" hidden>
+            <div class="verify-name">
+              <span>هذه الشهادة بكل فخر باسم</span>
+              <strong id="attendee-name"></strong>
+            </div>
+            <div class="verify-course">
+              <span class="verify-course-mark" aria-hidden="true">✳</span>
+              <div>
+                <strong>دورة تغسيل وتكفين الميت</strong>
+                <span>الإثنين ١٤ والثلاثاء ١٥ ديسمبر ٢٠٢٦</span>
+              </div>
+            </div>
           </div>
-          <p>دورة تغسيل وتكفين الميت</p>
-          <p>الإثنين ١٤ والثلاثاء ١٥ ديسمبر ٢٠٢٦</p>
+        </div>
+        <div class="verify-art" aria-hidden="true">
+          <div class="verify-orbit verify-orbit-outer"></div>
+          <div class="verify-orbit verify-orbit-inner"></div>
+          <span class="verify-star verify-star-one">✦</span>
+          <span class="verify-star verify-star-two">✧</span>
+          <span class="verify-star verify-star-three">✦</span>
+          <div class="verify-seal">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path class="verify-seal-mark" d="m18 33 9 9 20-21" />
+            </svg>
+          </div>
+          <div class="verify-art-caption">
+            <span>رحمة</span>
+            <span>توثيق يحفظ الأثر</span>
+          </div>
         </div>
       </section>
-      <footer class="page-footer">جمعية رحمة لإكرام الموتى بالبكيرية</footer>
+      <footer class="verify-footer">جمعية رحمة لإكرام الموتى بالبكيرية <span>·</span> البكيرية</footer>
     </main>
     <script type="module" src="/src/verify.js"></script>
   </body>

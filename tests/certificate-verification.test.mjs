@@ -16,7 +16,10 @@ const signature = sign('sha256', Buffer.from(`rahmah-certificate-v1\n${name}`), 
 const validHash = `#v1.${encoded}.${signature}`;
 
 function setup(hash) {
-  const nodes = Object.fromEntries(['verification-status', 'certificate-details', 'attendee-name']
+  const nodes = Object.fromEntries([
+    'verification-status', 'certificate-details', 'attendee-name',
+    'verification-page', 'verify-title', 'verify-intro'
+  ]
     .map((id) => {
       const classes = new Set();
       return [id, {
@@ -64,6 +67,8 @@ test('valid signatures display their signed name', async () => {
   await waitFor(() => nodes['verification-status'].classList.contains('success-message'));
   assert.equal(nodes['attendee-name'].textContent, name);
   assert.equal(nodes['certificate-details'].hidden, false);
+  assert.equal(nodes['verify-title'].textContent, 'يا مرحبًا بك');
+  assert.equal(nodes['verification-page'].classList.contains('is-verified'), true);
 });
 
 test('changed or malformed links clear details and are rejected', async () => {
@@ -76,6 +81,7 @@ test('changed or malformed links clear details and are rejected', async () => {
     assert.equal(page.nodes['attendee-name'].textContent, '');
     await waitFor(() => page.nodes['verification-status'].classList.contains('notice-error'));
     assert.equal(page.nodes['certificate-details'].hidden, true);
+    assert.equal(page.nodes['verification-page'].classList.contains('is-verified'), false);
   }
 });
 
